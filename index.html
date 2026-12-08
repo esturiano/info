@@ -411,12 +411,13 @@
           subject: 'GitHub: ' + subject,
           name: name,
           email: email,
+          replyto: email,
           message: message
         };
 
         setLoading(true);
-        showStatus('ok', '');
         statusEl.className = 'status';
+        statusEl.textContent = '';
 
         fetch('https://api.web3forms.com/submit', {
           method: 'POST',
