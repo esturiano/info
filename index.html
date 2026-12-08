@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>esturiano.ru — сайт скоро появится</title>
   <meta name="description" content="esturiano.ru — сайт скоро появится. Оставьте сообщение через форму обратной связи.">
-  <meta name="theme-color" content="#4f46e5">
+  <meta name="theme-color" content="#0B3D91">
   <link rel="canonical" href="https://esturiano.ru/">
 
   <meta property="og:type" content="website">
@@ -13,9 +13,17 @@
   <meta property="og:title" content="esturiano.ru — сайт скоро появится">
   <meta property="og:description" content="Сайт скоро появится. Оставьте сообщение через форму обратной связи.">
   <meta property="og:url" content="https://esturiano.ru/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://esturiano.ru/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://esturiano.ru/assets/og.png">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3Ee%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
 
   <style>
     :root {
@@ -24,8 +32,8 @@
       --ink: #0f172a;
       --muted: #5b6478;
       --line: #e6e8f0;
-      --accent: #4f46e5;
-      --accent-2: #7c3aed;
+      --accent: #0B3D91;
+      --accent-2: #0A9BD8;
       --ok-bg: #ecfdf3;
       --ok-ink: #067647;
       --err-bg: #fef3f2;
@@ -43,8 +51,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(900px 500px at 12% -10%, rgba(99, 102, 241, .16), transparent 60%),
-        radial-gradient(800px 480px at 92% 8%, rgba(168, 85, 247, .13), transparent 60%),
+        radial-gradient(900px 500px at 12% -10%, rgba(10, 155, 216, .18), transparent 60%),
+        radial-gradient(800px 480px at 92% 8%, rgba(0, 217, 255, .14), transparent 60%),
         var(--bg);
       background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
@@ -72,14 +80,31 @@
       animation: rise .7s ease both;
     }
 
-    .illustration {
-      width: 176px;
-      height: 132px;
-      margin-bottom: 4px;
+    .logo-wrap {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin-bottom: 6px;
+      display: grid;
+      place-items: center;
       animation: float 7s ease-in-out infinite;
     }
 
-    .illustration svg { width: 100%; height: 100%; display: block; }
+    .logo-halo {
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 217, 255, .22), rgba(11, 61, 145, .10) 55%, transparent 72%);
+      filter: blur(2px);
+    }
+
+    .logo {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      display: block;
+      filter: drop-shadow(0 10px 24px rgba(11, 61, 145, .22));
+    }
 
     h1 {
       margin: 0;
@@ -174,7 +199,7 @@
     textarea:focus {
       background: #fff;
       border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(79, 70, 229, .12);
+      box-shadow: 0 0 0 4px rgba(11, 61, 145, .14);
     }
 
     textarea {
@@ -207,13 +232,13 @@
       color: #fff;
       cursor: pointer;
       background: linear-gradient(120deg, var(--accent), var(--accent-2));
-      box-shadow: 0 10px 24px rgba(79, 70, 229, .28);
+      box-shadow: 0 10px 24px rgba(11, 61, 145, .26);
       transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
     }
 
     button[type="submit"]:hover:not(:disabled) {
       transform: translateY(-1px);
-      box-shadow: 0 14px 30px rgba(79, 70, 229, .34);
+      box-shadow: 0 14px 30px rgba(11, 61, 145, .32);
     }
 
     button[type="submit"]:active:not(:disabled) { transform: translateY(0) scale(.995); }
@@ -224,7 +249,7 @@
     }
 
     button[type="submit"]:focus-visible {
-      outline: 3px solid rgba(79, 70, 229, .35);
+      outline: 3px solid rgba(11, 61, 145, .35);
       outline-offset: 2px;
     }
 
@@ -287,33 +312,9 @@
 <body>
   <main class="page">
     <section class="hero">
-      <div class="illustration" aria-hidden="true">
-        <svg viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="plane" x1="40" y1="30" x2="190" y2="130" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#6366f1"/>
-              <stop offset="1" stop-color="#a855f7"/>
-            </linearGradient>
-            <linearGradient id="halo" x1="30" y1="10" x2="190" y2="150" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#6366f1" stop-opacity=".18"/>
-              <stop offset="1" stop-color="#a855f7" stop-opacity=".06"/>
-            </linearGradient>
-          </defs>
-
-          <circle cx="110" cy="80" r="66" fill="url(#halo)"/>
-          <circle cx="110" cy="80" r="66" stroke="#c7cbf5" stroke-opacity=".55" stroke-dasharray="3 7"/>
-
-          <circle cx="176" cy="34" r="4" fill="#a855f7" fill-opacity=".55"/>
-          <circle cx="44" cy="122" r="3" fill="#6366f1" fill-opacity=".55"/>
-          <circle cx="190" cy="112" r="2.5" fill="#6366f1" fill-opacity=".4"/>
-
-          <path d="M56 96 L182 42 L124 134 L100 104 Z" fill="url(#plane)"/>
-          <path d="M100 104 L182 42 L118 96 Z" fill="#ffffff" fill-opacity=".22"/>
-          <path d="M100 104 L104 128" stroke="#ffffff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
-
-          <path d="M34 52 q14 -10 28 -2" stroke="#c7cbf5" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"/>
-          <path d="M150 138 q16 6 30 -4" stroke="#c7cbf5" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"/>
-        </svg>
+      <div class="logo-wrap">
+        <span class="logo-halo" aria-hidden="true"></span>
+        <img class="logo" src="assets/icon.svg" alt="esturiano" width="120" height="120">
       </div>
 
       <h1>esturiano<span>.ru</span></h1>
